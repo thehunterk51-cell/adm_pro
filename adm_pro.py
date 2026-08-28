@@ -82,7 +82,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 import urllib3
-from PyQt5.QtWebEngineWidgets import QWebEngineView, QWebEngineProfile, QWebEnginePage
+from PyQt5.QtWebEngineWidgets import QWebEngineView, QWebEngineProfile, QWebEnginePage, QWebEngineScript
 from PyQt5.QtWebEngineCore import QWebEngineUrlRequestInterceptor
 import yt_dlp
 
@@ -372,114 +372,124 @@ class SpeedLimiter:
 # ============================================================
 GLOBAL_STYLESHEET = """
 QMainWindow, QWidget {
-    background-color: #0B1220;
-    color: #F1F5F9;
-    font-family: 'Segoe UI', 'Inter', 'Arial', sans-serif;
+    background-color: #0A0F1F;
+    color: #EEF2FF;
+    font-family: 'Segoe UI Variable', 'Segoe UI', 'Inter', 'Arial', sans-serif;
     font-size: 13px;
 }
-QLabel { color: #E2E8F0; background: transparent; }
+QLabel { color: #CBD5F5; background: transparent; }
 
 QPushButton {
-    background-color: #1E293B;
-    color: #F1F5F9;
-    border: 1px solid #334155;
+    background-color: #1B2440;
+    color: #E7ECFF;
+    border: 1px solid #2E3A5E;
     border-radius: 10px;
     padding: 10px 16px;
     font-weight: 600;
     font-size: 13px;
 }
-QPushButton:hover { background-color: #273449; border: 1px solid #38BDF8; color: #E0F2FE; }
-QPushButton:pressed { background-color: #0F172A; }
-QPushButton:disabled { color: #475569; border: 1px solid #1E293B; background-color: #131C2E; }
+QPushButton:hover { background-color: #243055; border: 1px solid #22D3EE; color: #E0F2FE; }
+QPushButton:pressed { background-color: #141C36; }
+QPushButton:disabled { color: #4B5678; border: 1px solid #232C4A; background-color: #161E38; }
 
 QPushButton#SidebarBtn {
     background-color: transparent; border: none; text-align: left;
     padding: 14px 18px; font-size: 15px; font-weight: 600;
-    border-radius: 12px; color: #94A3B8;
+    border-radius: 12px; color: #98A2C8;
 }
-QPushButton#SidebarBtn:hover { background-color: #16213A; color: #E0F2FE; }
+QPushButton#SidebarBtn:hover { background-color: #1A2342; color: #D9E2FF; }
 QPushButton#SidebarBtn:checked, QPushButton#SidebarBtn[active="true"] {
-    background-color: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #0C4A6E,stop:1 #1E293B);
-    color: #7DD3FC; border-left: 3px solid #38BDF8;
+    background-color: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+        stop:0 #4338CA, stop:0.55 #6D28D9, stop:1 #86198F);
+    color: #E9D5FF; border-left: 3px solid #F472B6;
 }
 
 QPushButton#AccentBtn {
-    background-color: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #0EA5E9,stop:1 #38BDF8);
+    background-color: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+        stop:0 #6366F1, stop:0.45 #8B5CF6, stop:1 #D946EF);
     color: #FFFFFF; border: none; font-weight: 700;
 }
 QPushButton#AccentBtn:hover {
-    background-color: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #0284C7,stop:1 #0EA5E9);
+    background-color: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+        stop:0 #4F46E5, stop:0.45 #7C3AED, stop:1 #C026D3);
+}
+QPushButton#AccentBtn:pressed {
+    background-color: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+        stop:0 #4338CA, stop:1 #A21CAF);
 }
 
 QLineEdit, QComboBox, QSpinBox, QTimeEdit {
-    background-color: #111B2E; color: #F1F5F9; border: 1px solid #2A3A52;
+    background-color: #101832; color: #EEF2FF; border: 1px solid #2C3860;
     border-radius: 10px; padding: 9px 12px; font-size: 13px;
-    selection-background-color: #0EA5E9;
+    selection-background-color: #7C3AED;
 }
 QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QTimeEdit:focus {
-    border: 1px solid #38BDF8; background-color: #13203A;
+    border: 2px solid #22D3EE; background-color: #141E3E;
 }
 QComboBox::drop-down { border: none; width: 24px; }
 QComboBox QAbstractItemView {
-    background-color: #1E293B; color: #F1F5F9; border: 1px solid #334155;
-    border-radius: 8px; selection-background-color: #0EA5E9; outline: none;
+    background-color: #1B2440; color: #EEF2FF; border: 1px solid #2E3A5E;
+    border-radius: 8px; selection-background-color: #7C3AED; outline: none;
 }
-QSpinBox::up-button, QSpinBox::down-button { background: #1E293B; border: none; }
-QTimeEdit::up-button, QTimeEdit::down-button { background: #1E293B; border: none; }
+QSpinBox::up-button, QSpinBox::down-button { background: #1B2440; border: none; }
+QTimeEdit::up-button, QTimeEdit::down-button { background: #1B2440; border: none; }
 
-QCheckBox { color: #E2E8F0; spacing: 8px; }
-QCheckBox::indicator { width: 18px; height: 18px; border: 2px solid #334155; border-radius: 4px; background: #111B2E; }
-QCheckBox::indicator:checked { background: #0EA5E9; border-color: #0EA5E9; }
+QCheckBox { color: #CBD5F5; spacing: 8px; }
+QCheckBox::indicator { width: 18px; height: 18px; border: 2px solid #33406E; border-radius: 5px; background: #101832; }
+QCheckBox::indicator:hover { border-color: #22D3EE; }
+QCheckBox::indicator:checked { background: #8B5CF6; border-color: #A78BFA; }
 
 QGroupBox {
-    border: 1px solid #334155; border-radius: 10px;
-    margin-top: 14px; padding: 10px;
-    color: #38BDF8; font-weight: bold;
+    border: 1px solid #2E3A5E; border-radius: 12px;
+    margin-top: 14px; padding: 12px;
+    color: #A5B4FC; font-weight: bold;
 }
 QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 6px; }
 
 QProgressBar {
-    border: none; background-color: #111B2E; border-radius: 7px;
-    text-align: center; color: #F1F5F9; font-weight: bold;
+    border: none; background-color: #131B36; border-radius: 7px;
+    text-align: center; color: #EEF2FF; font-weight: bold;
 }
 QProgressBar::chunk {
     background-color: qlineargradient(x1:0,y1:0,x2:1,y2:0,
-        stop:0 #0EA5E9,stop:0.5 #38BDF8,stop:1 #22D3EE);
+        stop:0 #22D3EE, stop:0.35 #6366F1, stop:0.7 #A855F7, stop:1 #EC4899);
     border-radius: 7px;
 }
 
 QScrollArea { border: none; background: transparent; }
 QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
-QScrollBar::handle:vertical { background: #334155; border-radius: 5px; min-height: 30px; }
-QScrollBar::handle:vertical:hover { background: #475569; }
+QScrollBar::handle:vertical { background: #2E3A5E; border-radius: 5px; min-height: 30px; }
+QScrollBar::handle:vertical:hover { background: #6366F1; }
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
 QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }
-QScrollBar::handle:horizontal { background: #334155; border-radius: 5px; min-width: 30px; }
+QScrollBar::handle:horizontal { background: #2E3A5E; border-radius: 5px; min-width: 30px; }
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
 
 QTableWidget {
-    background-color: #111B2E; color: #F1F5F9; border: 1px solid #2A3A52;
-    border-radius: 10px; gridline-color: #243349; selection-background-color: #0C4A6E;
+    background-color: #101832; color: #EEF2FF; border: 1px solid #2C3860;
+    border-radius: 10px; gridline-color: #232C4A; selection-background-color: #4338CA;
 }
 QTableWidget::item { padding: 6px; }
+QTableWidget::item:selected { color: #FFFFFF; }
 QHeaderView::section {
-    background-color: #0B1220; color: #38BDF8; padding: 10px;
-    border: none; border-bottom: 2px solid #1E293B; font-weight: bold;
+    background-color: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #131B36, stop:1 #0E1530);
+    color: #22D3EE; padding: 10px;
+    border: none; border-bottom: 2px solid #2E3A5E; font-weight: bold;
 }
 
 QMenu {
-    background-color: #1E293B; color: #F1F5F9; border: 1px solid #334155;
+    background-color: #1B2440; color: #EEF2FF; border: 1px solid #2E3A5E;
     border-radius: 10px; padding: 6px;
 }
 QMenu::item { padding: 9px 22px; border-radius: 6px; }
-QMenu::item:selected { background-color: #0C4A6E; color: #7DD3FC; }
-QMenu::separator { height: 1px; background: #334155; margin: 6px 8px; }
+QMenu::item:selected { background-color: #4C1D95; color: #E9D5FF; }
+QMenu::separator { height: 1px; background: #2E3A5E; margin: 6px 8px; }
 
 QToolTip {
-    background-color: #0B1220; color: #E0F2FE; border: 1px solid #38BDF8;
+    background-color: #101832; color: #E0F2FE; border: 1px solid #6366F1;
     border-radius: 6px; padding: 6px 8px;
 }
-QMessageBox { background-color: #0F172A; }
+QMessageBox { background-color: #0A0F1F; }
 """
 
 
@@ -1232,6 +1242,147 @@ div[id*="flashmessage"], div[class*="no-flash"] {
 
 
 # ============================================================
+# In-page floating "Download Video" button (injected into Browser page)
+# A compact IDM-style badge that overlays the top-right corner of the
+# playing video itself and follows it on scroll/resize. Reports the
+# best direct media URL to the app via the console bridge (__ADM_VIDEO_DL__).
+# ============================================================
+VIDEO_BUTTON_JS = """
+(function() {
+    if (window.__admVideoBtnInstalled) return;
+    window.__admVideoBtnInstalled = true;
+
+    function getHost() {
+        return document.body || document.documentElement;
+    }
+
+    // Idempotent across JS worlds (ApplicationWorld + MainWorld fallback).
+    function getOrCreateButton() {
+        var existing = document.getElementById('adm-download-video-btn');
+        if (existing) return existing;
+        var b = document.createElement('div');
+        b.id = 'adm-download-video-btn';
+        // Build with textContent, NOT innerHTML — sites with a
+        // Trusted-Types CSP (e.g. YouTube) reject innerHTML strings.
+        var icon = document.createElement('span');
+        icon.style.cssText = 'font-size:16px;line-height:1;';
+        icon.textContent = '\\u2913';
+        var label = document.createElement('span');
+        label.style.cssText = 'font-size:12px;font-weight:600;';
+        label.textContent = 'Download';
+        b.appendChild(icon);
+        b.appendChild(label);
+        b.title = 'Download video (ADM Pro)';
+        b.style.cssText =
+            'position:fixed;z-index:2147483647;display:none;cursor:pointer;' +
+            'background:rgba(15,20,45,.92);border:2px solid #8B5CF6;' +
+            'border-radius:22px;padding:7px 13px;color:#fff;user-select:none;' +
+            'font:600 12px "Segoe UI",Arial,sans-serif;gap:6px;align-items:center;' +
+            'justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.55);' +
+            'white-space:nowrap;';
+        b.onmouseenter = function() {
+            b.style.borderColor = '#22D3EE';
+            b.style.background = 'rgba(99,102,241,.95)';
+        };
+        b.onmouseleave = function() {
+            b.style.borderColor = '#8B5CF6';
+            b.style.background = 'rgba(15,20,45,.92)';
+        };
+        b.onclick = function() {
+            var info = window.__admGetVideoInfo();
+            if (!info) return;
+            try {
+                // Shared across JS worlds — polled by the app from MainWorld.
+                document.documentElement.setAttribute('data-adm-dl', JSON.stringify(info));
+            } catch (e) {}
+            console.log('__ADM_VIDEO_DL__' + JSON.stringify(info));
+        };
+        getHost().appendChild(b);
+        return b;
+    }
+
+    function findVideo() {
+        var vids = document.querySelectorAll('video');
+        for (var i = 0; i < vids.length; i++) {
+            var v = vids[i];
+            var src = v.currentSrc || v.src || '';
+            if (!src && v.querySelector) {
+                var s = v.querySelector('source');
+                if (s) src = s.src || '';
+            }
+            if (src && src.indexOf('about:blank') !== 0) return v;
+        }
+        return vids.length ? vids[0] : null;
+    }
+
+    function bestDirectUrl(video) {
+        var src = (video.currentSrc || video.src || '').trim();
+        if (src && src.indexOf('blob:') !== 0) return src;
+        var out = src;
+        try {
+            var entries = window.performance.getEntriesByType('resource') || [];
+            for (var i = entries.length - 1; i >= 0; i--) {
+                var n = entries[i].name || '';
+                if (/\\.m3u8(\\?|$)/.test(n) || /\\.mpd(\\?|$)/.test(n) ||
+                    n.indexOf('videoplayback') >= 0) { out = n; break; }
+            }
+        } catch (e) {}
+        return out;
+    }
+
+    window.__admGetVideoInfo = function() {
+        var v = findVideo();
+        if (!v) return null;
+        var url = bestDirectUrl(v);
+        if (!url || url.indexOf('blob:') === 0) url = location.href;  // page URL → yt-dlp
+        return { url: url, title: document.title, pageUrl: location.href };
+    };
+
+    // Pin the badge to the top-right corner of the video element.
+    function positionOverVideo(b, v) {
+        var r = v.getBoundingClientRect();
+        if (!r || r.width < 40 || r.height < 40) {
+            b.style.display = 'none';
+            return;
+        }
+        var w = b.offsetWidth || 118;
+        var h = b.offsetHeight || 36;
+        b.style.left = Math.max(6, r.right - w - 10) + 'px';
+        b.style.top  = Math.max(6, r.top + 10) + 'px';
+        b.style.display = 'flex';
+    }
+
+    function update() {
+        try {
+            var host = getHost();
+            if (!host) return;
+            var btn = getOrCreateButton();
+            var v = findVideo();
+            if (v) {
+                positionOverVideo(btn, v);
+            } else {
+                btn.style.display = 'none';
+            }
+        } catch (e) {}
+    }
+
+    if (window.MutationObserver) {
+        var obs = new MutationObserver(function() { window.setTimeout(update, 250); });
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+    }
+    window.addEventListener('scroll', function() { window.setTimeout(update, 120); }, true);
+    window.addEventListener('resize', update);
+    document.addEventListener('play', update, true);
+    document.addEventListener('pause', update, true);
+    document.addEventListener('timeupdate', function() { window.setTimeout(update, 400); }, true);
+    document.addEventListener('DOMContentLoaded', update);
+    window.setInterval(update, 800);
+    update();
+})();
+"""
+
+
+# ============================================================
 # Media Interceptor
 # ============================================================
 class MediaInterceptor(QWebEngineUrlRequestInterceptor):
@@ -1303,11 +1454,11 @@ class ClipboardPopup(QDialog):
         self.setStyleSheet("""
             QDialog { background: transparent; }
             QWidget#popup_body {
-                background-color: #1E293B;
-                border: 1px solid #38BDF8;
+                background-color: #141C38;
+                border: 2px solid #8B5CF6;
                 border-radius: 14px;
             }
-            QLabel { color: #F1F5F9; background: transparent; border: none; }
+            QLabel { color: #EEF2FF; background: transparent; border: none; }
         """)
 
         outer = QVBoxLayout(self)
@@ -1321,7 +1472,7 @@ class ClipboardPopup(QDialog):
         layout.setSpacing(10)
 
         title = QLabel("⬇ ADM Pro – Download Link Detected")
-        title.setStyleSheet("font-size: 13px; font-weight: bold; color: #38BDF8; background: transparent; border: none;")
+        title.setStyleSheet("font-size: 13px; font-weight: bold; color: #A78BFA; background: transparent; border: none;")
         layout.addWidget(title)
 
         short = url if len(url) <= 60 else url[:57] + "..."
@@ -1403,7 +1554,7 @@ class DownloadItemWidget(CardFrame):
         self._persist(status="queued", downloaded=0)
         if queued_mode:
             self.status_lbl.setText("⏳ Queued")
-            self.status_lbl.setStyleSheet("color: #F59E0B; background: transparent; border: none;")
+            self.status_lbl.setStyleSheet("color: #FBBF24; background: transparent; border: none;")
 
     def _persist(self, **fields):
         if self.store is not None:
@@ -1423,7 +1574,7 @@ class DownloadItemWidget(CardFrame):
             label = os.path.basename(self.save_path) or self.url
         prefix = "🎬 " if self.is_media else "📄 "
         self.name_lbl = QLabel(prefix + label)
-        self.name_lbl.setStyleSheet("font-size: 15px; font-weight: bold; color: #F8FAFC; background: transparent; border: none;")
+        self.name_lbl.setStyleSheet("font-size: 15px; font-weight: bold; color: #F4F7FF; background: transparent; border: none;")
         self.size_lbl = QLabel("0 B")
         self.size_lbl.setStyleSheet("color: #94A3B8; background: transparent; border: none;")
         top_layout.addWidget(self.name_lbl)
@@ -1438,7 +1589,7 @@ class DownloadItemWidget(CardFrame):
 
         bot_layout = QHBoxLayout()
         self.speed_lbl = QLabel("0 KB/s")
-        self.speed_lbl.setStyleSheet("color: #38BDF8; font-weight: bold; background: transparent; border: none;")
+        self.speed_lbl.setStyleSheet("color: #22D3EE; font-weight: bold; background: transparent; border: none;")
         self.status_lbl = QLabel("Ready")
         self.status_lbl.setStyleSheet("color: #94A3B8; background: transparent; border: none;")
 
@@ -1532,7 +1683,7 @@ class DownloadItemWidget(CardFrame):
 
             self.progress_bar.setValue(100)
             self.status_lbl.setText("✓ Completed")
-            self.status_lbl.setStyleSheet("color: #10B981; background: transparent; border: none;")
+            self.status_lbl.setStyleSheet("color: #34D399; background: transparent; border: none;")
             self.btn_start.setText("✓ Done")
             self.btn_start.setEnabled(False)
             self.btn_open.setVisible(True)
@@ -1540,7 +1691,7 @@ class DownloadItemWidget(CardFrame):
                 self.store.remove(self.task_id)
         else:
             self.status_lbl.setText(f"✗ {msg}")
-            self.status_lbl.setStyleSheet("color: #EF4444; background: transparent; border: none;")
+            self.status_lbl.setStyleSheet("color: #F87171; background: transparent; border: none;")
             self.btn_start.setText("▶ Retry")
             self.btn_start.setEnabled(True)
             self._persist(status="interrupted", downloaded=self._last_downloaded)
@@ -1604,9 +1755,9 @@ class DownloadsPage(QWidget):
         stats_card = CardFrame()
         stats_layout = QHBoxLayout(stats_card)
         stats_layout.setContentsMargins(30, 20, 30, 20)
-        self.stat_speed      = self._stat("Global Speed", "0 B/s", "#38BDF8")
-        self.stat_downloaded = self._stat("Total Downloaded", "0 MB", "#10B981")
-        self.stat_active     = self._stat("Active Tasks", "0", "#F59E0B")
+        self.stat_speed      = self._stat("Global Speed", "0 B/s", "#22D3EE")
+        self.stat_downloaded = self._stat("Total Downloaded", "0 MB", "#34D399")
+        self.stat_active     = self._stat("Active Tasks", "0", "#F472B6")
         stats_layout.addWidget(self.stat_speed)
         stats_layout.addStretch()
         stats_layout.addWidget(self.stat_downloaded)
@@ -1619,9 +1770,10 @@ class DownloadsPage(QWidget):
         self.flow_bar.setFixedHeight(8)
         self.flow_bar.setTextVisible(False)
         self.flow_bar.setStyleSheet("""
-            QProgressBar { background-color: #1E293B; border-radius: 4px; border: none; }
+            QProgressBar { background-color: #131B36; border-radius: 4px; border: none; }
             QProgressBar::chunk { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
-                stop:0 #0EA5E9,stop:0.5 #38BDF8,stop:1 #0EA5E9); border-radius: 4px; }
+                stop:0 #22D3EE, stop:0.35 #6366F1, stop:0.7 #A855F7, stop:1 #EC4899);
+                border-radius: 4px; }
         """)
         self.flow_bar.setValue(100)
         self.flow_offset = 0
@@ -1877,7 +2029,7 @@ class SettingsPage(QWidget):
 
         # ── Title
         title = QLabel("⚙ Settings")
-        title.setStyleSheet("font-size: 22px; font-weight: bold; color: #38BDF8; background: transparent;")
+        title.setStyleSheet("font-size: 22px; font-weight: bold; color: #A5B4FC; background: transparent;")
         layout.addWidget(title)
 
         # ── 1. Download folder
@@ -2076,6 +2228,26 @@ class SettingsPage(QWidget):
 # ============================================================
 # Browser Page
 # ============================================================
+class AdmWebEnginePage(QWebEnginePage):
+    """Page subclass that bridges the in-page floating download button
+    back to Python through the console (__ADM_VIDEO_DL__ channel).
+    """
+    video_download = pyqtSignal(str, str)
+
+    def __init__(self, profile, parent=None):
+        super().__init__(profile, parent)
+
+    def javaScriptConsoleMessage(self, level, message, line, source):
+        if message.startswith("__ADM_VIDEO_DL__"):
+            try:
+                data = json.loads(message[len("__ADM_VIDEO_DL__"):])
+                self.video_download.emit(data.get("url", ""), data.get("title", ""))
+            except Exception:
+                pass
+            return   # consume our bridge messages
+        super().javaScriptConsoleMessage(level, message, line, source)
+
+
 class BrowserPage(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -2146,9 +2318,12 @@ class BrowserPage(QWidget):
             "(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36")
         self._profile.setUrlRequestInterceptor(self.interceptor)
         self._profile.downloadRequested.connect(self.on_download_requested)
+        self._install_video_script()
 
         self.browser = QWebEngineView()
-        self.browser.setPage(QWebEnginePage(self._profile, self.browser))
+        self.page = AdmWebEnginePage(self._profile, self.browser)
+        self.page.video_download.connect(self._on_video_dl)
+        self.browser.setPage(self.page)
         self.browser.setUrl(QUrl("https://www.google.com"))
         self.browser.urlChanged.connect(self.update_url)
         self.browser.loadFinished.connect(self.on_load_finished)
@@ -2157,6 +2332,12 @@ class BrowserPage(QWidget):
         self.btn_forward.clicked.connect(self.browser.forward)
         self.btn_reload.clicked.connect(self.browser.reload)
         layout.addWidget(self.browser, 1)
+
+        # Poll for video-download requests left by the in-page badge.
+        # (DOM attribute channel — world-agnostic, more reliable than console.)
+        self._video_poll_timer = QTimer(self)
+        self._video_poll_timer.timeout.connect(self._poll_video_dl)
+        self._video_poll_timer.start(600)
 
     def on_download_requested(self, download_item):
         try:
@@ -2169,6 +2350,21 @@ class BrowserPage(QWidget):
             pass
         if url:
             self.parent_window.confirm_download(url)
+
+    def _install_video_script(self):
+        """Inject the floating video-download badge with QWebEngineScript so it
+        runs automatically on every page load (survives redirects and pages
+        where loadFinished reports ok=False), in the Application JS world.
+        A MainWorld runJavaScript re-injection also happens on loadFinished
+        as a fallback — badge creation is idempotent across worlds.
+        """
+        script = QWebEngineScript()
+        script.setName("admVideoButton")
+        script.setInjectionPoint(QWebEngineScript.DocumentCreation)
+        script.setWorldId(QWebEngineScript.ApplicationWorld)
+        script.setRunsOnSubFrames(False)
+        script.setSourceCode(VIDEO_BUTTON_JS)
+        self._profile.scripts().insert(script)
 
     def toggle_adblock(self):
         enabled = self.btn_adblock.isChecked()
@@ -2188,6 +2384,37 @@ class BrowserPage(QWidget):
                 % json.dumps(css)
             )
             self.browser.page().runJavaScript(js)
+            self.browser.page().runJavaScript(VIDEO_BUTTON_JS)
+
+    def _on_video_dl(self, url, title):
+        """Floating 'Download Video' button clicked inside the page."""
+        if not url:
+            return
+        self.extract_status.setText("⬇ Adding video download...")
+        self.parent_window.downloads_page.add_download_from_url(url)
+        self.parent_window.switch_page(0)
+
+    def _poll_video_dl(self):
+        """Read (and clear) any download request the badge stored in the DOM."""
+        page = self.browser.page()
+        if not page:
+            return
+        page.runJavaScript(
+            "(function(){var v=document.documentElement.getAttribute('data-adm-dl');"
+            "if(v){document.documentElement.removeAttribute('data-adm-dl');return v;}"
+            "return '';})()",
+            self._on_pending_dl)
+
+    def _on_pending_dl(self, payload):
+        if not payload:
+            return
+        try:
+            data = json.loads(payload)
+            url = data.get("url", "")
+            title = data.get("title", "")
+        except Exception:
+            url, title = payload, ""
+        self._on_video_dl(url, title)
 
     def navigate(self):
         text = self.url_bar.text().strip()
@@ -2281,7 +2508,7 @@ class SnifferPage(QWidget):
         layout.setContentsMargins(20, 20, 20, 20)
 
         header = QLabel("🎣 Sniffed Links & Media")
-        header.setStyleSheet("font-size: 20px; font-weight: bold; color: #38BDF8; background: transparent;")
+        header.setStyleSheet("font-size: 20px; font-weight: bold; color: #A78BFA; background: transparent;")
         layout.addWidget(header)
 
         self.table = QTableWidget()
@@ -2366,9 +2593,9 @@ class YoutubePage(QWidget):
 
 
 # ============================================================
-# OK.RU Audio Download Thread  (yt-dlp → mp3 via ffmpeg)
+# Audio Download Thread  (yt-dlp → mp3 via ffmpeg)
 # ============================================================
-class OkruAudioDownloadThread(QThread):
+class AudioDownloadThread(QThread):
     progress = pyqtSignal(int, int, int)
     status   = pyqtSignal(str)
     finished = pyqtSignal(bool, str)
@@ -2449,12 +2676,14 @@ class OkruAudioDownloadThread(QThread):
 
 
 # ============================================================
-# OK.RU Extract Thread
+# Video Formats Extract Thread  (yt-dlp)
 # ============================================================
-# OK.RU Downloader Page  (native yt-dlp, no external website)
+# Generic yt-dlp format lister — works for OK.RU, VK Video, and
+# any other yt-dlp-supported site. We store format_id only —
+# never the raw URL, which expires quickly.
 # ============================================================
-class OkruExtractThread(QThread):
-    """Uses yt-dlp to list available formats from an OK.ru URL.
+class VideoFormatsExtractThread(QThread):
+    """Uses yt-dlp to list available formats from a video URL.
     We store format_id only — never the raw URL, which expires quickly.
     """
     formats_ready = pyqtSignal(list)
@@ -2606,7 +2835,19 @@ class OkruExtractThread(QThread):
         return 0
 
 
-class OkruPage(QWidget):
+class SiteVideoPage(QWidget):
+    """Generic yt-dlp video downloader page (OK.RU, VK Video, ...).
+
+    Subclasses define SITE_NAME, VALID_DOMAINS, ACCENT_COLOR and the
+    header/subtitle texts; everything else is shared.
+    """
+    SITE_NAME       = ""
+    VALID_DOMAINS   = ()
+    HEADER_EMOJI    = "🎬"
+    ACCENT_COLOR    = "#22D3EE"
+    SUBTITLE        = ""
+    URL_PLACEHOLDER = ""
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.parent_window = parent
@@ -2618,13 +2859,13 @@ class OkruPage(QWidget):
         layout.setSpacing(16)
 
         # ── Header ──────────────────────────────────────────────────────────
-        hdr = QLabel("🎬  OK.RU Video Downloader")
+        hdr = QLabel(f"{self.HEADER_EMOJI}  {self.SITE_NAME} Video Downloader")
         hdr.setStyleSheet(
-            "font-size: 22px; font-weight: bold; color: #38BDF8; background: transparent;")
+            f"font-size: 22px; font-weight: bold; color: {self.ACCENT_COLOR}; background: transparent;")
         layout.addWidget(hdr)
 
-        sub = QLabel("Paste an OK.ru video link and click Fetch to see available qualities.")
-        sub.setStyleSheet("color: #94A3B8; background: transparent; font-size: 13px;")
+        sub = QLabel(self.SUBTITLE)
+        sub.setStyleSheet("color: #8A94B8; background: transparent; font-size: 13px;")
         layout.addWidget(sub)
 
         # ── URL input row ────────────────────────────────────────────────────
@@ -2633,8 +2874,7 @@ class OkruPage(QWidget):
         url_row.setContentsMargins(16, 14, 16, 14)
 
         self.url_input = QLineEdit()
-        self.url_input.setPlaceholderText(
-            "https://ok.ru/video/1234567890  or  https://ok.ru/live/...")
+        self.url_input.setPlaceholderText(self.URL_PLACEHOLDER)
         self.url_input.returnPressed.connect(self._fetch)
 
         self.btn_fetch = QPushButton("🔍 Fetch Formats")
@@ -2649,7 +2889,7 @@ class OkruPage(QWidget):
         # ── Status label ────────────────────────────────────────────────────
         self.status_lbl = QLabel("")
         self.status_lbl.setStyleSheet(
-            "color: #F59E0B; font-weight: bold; background: transparent; font-size: 13px;")
+            "color: #FBBF24; font-weight: bold; background: transparent; font-size: 13px;")
         layout.addWidget(self.status_lbl)
 
         # ── Formats table ────────────────────────────────────────────────────
@@ -2672,19 +2912,19 @@ class OkruPage(QWidget):
         url = self.url_input.text().strip()
         if not url:
             return
-        if 'ok.ru' not in url.lower() and 'odnoklassniki' not in url.lower():
-            self.status_lbl.setText("⚠ Please enter a valid OK.ru video URL.")
+        if not any(d in url.lower() for d in self.VALID_DOMAINS):
+            self.status_lbl.setText(f"⚠ Please enter a valid {self.SITE_NAME} video URL.")
             self.status_lbl.setStyleSheet(
-                "color: #EF4444; font-weight: bold; background: transparent;")
+                "color: #F87171; font-weight: bold; background: transparent;")
             return
 
         self.table.setRowCount(0)
         self.btn_fetch.setEnabled(False)
         self.status_lbl.setText("⏳ Fetching available formats…")
         self.status_lbl.setStyleSheet(
-            "color: #F59E0B; font-weight: bold; background: transparent;")
+            "color: #FBBF24; font-weight: bold; background: transparent;")
 
-        self._extract_thread = OkruExtractThread(url)
+        self._extract_thread = VideoFormatsExtractThread(url)
         self._extract_thread.formats_ready.connect(self._on_formats)
         self._extract_thread.error.connect(self._on_error)
         self._extract_thread.start()
@@ -2694,7 +2934,7 @@ class OkruPage(QWidget):
         self.btn_fetch.setEnabled(True)
         self.status_lbl.setText(f"✓ Found {len(formats)} format(s). Choose one to download.")
         self.status_lbl.setStyleSheet(
-            "color: #10B981; font-weight: bold; background: transparent;")
+            "color: #34D399; font-weight: bold; background: transparent;")
 
         self.table.setRowCount(0)
         for fmt in formats:
@@ -2739,7 +2979,7 @@ class OkruPage(QWidget):
         self.btn_fetch.setEnabled(True)
         self.status_lbl.setText(f"✗ Error: {msg}")
         self.status_lbl.setStyleSheet(
-            "color: #EF4444; font-weight: bold; background: transparent;")
+            "color: #F87171; font-weight: bold; background: transparent;")
 
     def _start_download(self, fmt):
         settings     = self.parent_window.settings_store
@@ -2783,7 +3023,7 @@ class OkruPage(QWidget):
 
             if is_audio:
                 # Audio extraction → convert to MP3 via yt-dlp postprocessor
-                item.thread = OkruAudioDownloadThread(
+                item.thread = AudioDownloadThread(
                     page_url, save_dir,
                     fmt=format_id,
                     proxies=proxies,
@@ -2809,6 +3049,24 @@ class OkruPage(QWidget):
         self.parent_window.downloads_page.list_layout.addWidget(item)
         item.start_download()
         self.parent_window.switch_page(0)
+
+
+class OkruPage(SiteVideoPage):
+    SITE_NAME       = "OK.RU"
+    VALID_DOMAINS   = ('ok.ru', 'odnoklassniki')
+    HEADER_EMOJI    = "🎬"
+    ACCENT_COLOR    = "#22D3EE"
+    SUBTITLE        = "Paste an OK.ru video link and click Fetch to see available qualities."
+    URL_PLACEHOLDER = "https://ok.ru/video/1234567890  or  https://ok.ru/live/..."
+
+
+class VkVideoPage(SiteVideoPage):
+    SITE_NAME       = "VK Video"
+    VALID_DOMAINS   = ('vk.com', 'vkvideo.ru', 'vk.ru')
+    HEADER_EMOJI    = "🎥"
+    ACCENT_COLOR    = "#A78BFA"
+    SUBTITLE        = "Paste a VK / vkvideo.ru video link and click Fetch to see available qualities."
+    URL_PLACEHOLDER = "https://vkvideo.ru/video-12345_67890  or  https://vk.com/video12345_67890"
 
 
 # ============================================================
@@ -2865,18 +3123,26 @@ class MainWindow(QMainWindow):
         # Sidebar
         self.sidebar = QFrame()
         self.sidebar.setFixedWidth(260)
-        self.sidebar.setStyleSheet("background-color: #0B1120; border-right: 1px solid #1E293B;")
+        self.sidebar.setStyleSheet(
+            "background-color: qlineargradient(x1:0,y1:0,x2:1,y2:1,"
+            "stop:0 #0B1024, stop:0.6 #0D0C24, stop:1 #120B2A);"
+            "border-right: 1px solid #232C4A;")
         sidebar_layout = QVBoxLayout(self.sidebar)
         sidebar_layout.setContentsMargins(10, 20, 10, 20)
         sidebar_layout.setSpacing(10)
 
         logo = QLabel("⚡ ADM Pro")
-        logo.setStyleSheet("font-size: 24px; font-weight: bold; color: #38BDF8; padding: 20px 20px 5px 20px; background: transparent; border: none;")
+        logo.setStyleSheet("font-size: 26px; font-weight: bold; color: #C4B5FD; padding: 20px 20px 5px 20px; background: transparent; border: none;")
         logo.setAlignment(Qt.AlignCenter)
+        logo_shadow = QGraphicsDropShadowEffect()
+        logo_shadow.setBlurRadius(30)
+        logo_shadow.setOffset(0, 0)
+        logo_shadow.setColor(QColor(139, 92, 246, 170))
+        logo.setGraphicsEffect(logo_shadow)
         sidebar_layout.addWidget(logo)
 
         logo_sub = QLabel("by THE_HUNTER  •  v1.1")
-        logo_sub.setStyleSheet("font-size: 11px; font-weight: bold; color: #94A3B8; margin-top: -5px; margin-bottom: 10px; background: transparent; border: none;")
+        logo_sub.setStyleSheet("font-size: 11px; font-weight: bold; color: #7C86AC; margin-top: -5px; margin-bottom: 10px; background: transparent; border: none;")
         logo_sub.setAlignment(Qt.AlignCenter)
         sidebar_layout.addWidget(logo_sub)
         sidebar_layout.addSpacing(10)
@@ -2888,6 +3154,7 @@ class MainWindow(QMainWindow):
             ("🎣  Sniffer",            SnifferPage),
             ("🎵  YouTube Downloader", YoutubePage),
             ("🎬  OK.RU Downloader",   OkruPage),
+            ("🎥  VK Downloader",      VkVideoPage),
             ("⚙  Settings",            SettingsPage),
         ]
 
@@ -2923,15 +3190,15 @@ class MainWindow(QMainWindow):
         ffmpeg_note = QLabel("✅ ffmpeg ready" if ffmpeg_available() else "⚠ ffmpeg missing")
         ffmpeg_note.setStyleSheet(
             "color: %s; background: transparent; border: none; padding: 4px 8px;"
-            % ("#10B981" if ffmpeg_available() else "#F59E0B"))
+            % ("#34D399" if ffmpeg_available() else "#FBBF24"))
         ffmpeg_note.setAlignment(Qt.AlignCenter)
         sidebar_layout.addWidget(ffmpeg_note)
 
         self.btn_minimize = QPushButton("🔽 Minimize to Tray")
         self.btn_minimize.setStyleSheet("""
-            QPushButton { background-color: #1E293B; color: #94A3B8;
-                border: 1px solid #334155; border-radius: 10px; padding: 12px; font-size: 13px; }
-            QPushButton:hover { background-color: #334155; color: #38BDF8; }
+            QPushButton { background-color: #1B2440; color: #98A2C8;
+                border: 1px solid #2E3A5E; border-radius: 10px; padding: 12px; font-size: 13px; }
+            QPushButton:hover { background-color: #243055; color: #22D3EE; border: 1px solid #22D3EE; }
         """)
         self.btn_minimize.clicked.connect(self.hide_to_tray)
         sidebar_layout.addWidget(self.btn_minimize)
@@ -2944,7 +3211,7 @@ class MainWindow(QMainWindow):
 
         self.top_bar = QFrame()
         self.top_bar.setFixedHeight(50)
-        self.top_bar.setStyleSheet("background-color: #0B1120; border-bottom: 1px solid #1E293B;")
+        self.top_bar.setStyleSheet("background-color: #0C1126; border-bottom: 1px solid #232C4A;")
         top_bar_layout = QHBoxLayout(self.top_bar)
         top_bar_layout.setContentsMargins(15, 5, 15, 5)
         top_bar_layout.setSpacing(15)
@@ -2953,9 +3220,9 @@ class MainWindow(QMainWindow):
         self.btn_toggle_sidebar.setToolTip("Toggle Sidebar")
         self.btn_toggle_sidebar.setFixedSize(40, 35)
         self.btn_toggle_sidebar.setStyleSheet("""
-            QPushButton { background-color: #1E293B; color: #38BDF8;
-                border: 1px solid #334155; border-radius: 8px; font-size: 16px; padding: 0px; }
-            QPushButton:hover { background-color: #334155; color: #E0F2FE; }
+            QPushButton { background-color: #1B2440; color: #22D3EE;
+                border: 1px solid #2E3A5E; border-radius: 8px; font-size: 16px; padding: 0px; }
+            QPushButton:hover { background-color: #243055; color: #E0F2FE; border: 1px solid #22D3EE; }
         """)
         self.btn_toggle_sidebar.clicked.connect(self.toggle_sidebar)
         top_bar_layout.addWidget(self.btn_toggle_sidebar)
@@ -2966,7 +3233,7 @@ class MainWindow(QMainWindow):
         top_bar_layout.addStretch()
 
         dev_lbl = QLabel("Developer: THE_HUNTER")
-        dev_lbl.setStyleSheet("font-size: 13px; font-weight: bold; color: #38BDF8; background: transparent; border: none;")
+        dev_lbl.setStyleSheet("font-size: 13px; font-weight: bold; color: #A78BFA; background: transparent; border: none;")
         top_bar_layout.addWidget(dev_lbl)
 
         content_layout.addWidget(self.top_bar)
@@ -3055,7 +3322,7 @@ class MainWindow(QMainWindow):
             icon = QIcon(resource_path("icon.ico"))
         else:
             pixmap = QPixmap(32, 32)
-            pixmap.fill(QColor("#38BDF8"))
+            pixmap.fill(QColor("#8B5CF6"))
             icon = QIcon(pixmap)
         self.tray_icon = QSystemTrayIcon(icon, self)
         self.tray_icon.setToolTip("Advanced Download Manager Pro")
@@ -3068,7 +3335,7 @@ class MainWindow(QMainWindow):
         tray_menu.addAction(hide_action)
         tray_menu.addSeparator()
         settings_action = QAction("⚙ Settings", self)
-        settings_action.triggered.connect(lambda: (self.show_from_tray(), self.switch_page(5)))
+        settings_action.triggered.connect(lambda: (self.show_from_tray(), self.switch_page(6)))
         tray_menu.addAction(settings_action)
         tray_menu.addSeparator()
         exit_action = QAction("Exit", self)
@@ -3120,7 +3387,7 @@ class MainWindow(QMainWindow):
     def switch_page(self, index):
         self.stack.setCurrentIndex(index)
         # Load settings values when switching to settings page
-        if index == 5 and self.settings_page:
+        if index == 6 and self.settings_page:
             self.settings_page.load_settings()
         for i, btn in enumerate(self.sidebar_buttons):
             btn.setChecked(i == index)
