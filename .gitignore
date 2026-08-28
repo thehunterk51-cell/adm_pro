@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build artifacts (PyInstaller)
+build/
+dist/
+
+# Virtual environment
+venv/
+
+# Installer outputs (attached to GitHub Releases instead)
+*.exe
+
+# Test / temporary files
+*.mp4
+*.rar
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+
+# Tool-specific files
+.kiro/
